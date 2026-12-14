@@ -1,75 +1,75 @@
-# Augmented Reality
-AR Apps Repo - Each branch represent a different demo/feature - check readme for setup guide
+# Augmented Reality Projects
 
-[Expo](https://docs.expo.io/versions/v28.0.0/sdk/AR)
-[ViroReact](https://docs.viromedia.com/)
+[![Expo AR](https://img.shields.io/badge/Expo-AR-000020?logo=expo&logoColor=white)](https://docs.expo.dev/)
+[![ViroReact](https://img.shields.io/badge/ViroReact-ARKit-5C2D91)](https://viro-community.readme.io/)
+[![React Native](https://img.shields.io/badge/React%20Native-Mobile-61DAFB?logo=react&logoColor=black)](https://reactnative.dev/)
+[![WebAR](https://img.shields.io/badge/WebAR-Browser-FF6F00)](https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API)
 
-### Branch [objectDetection](https://docs.viromedia.com/docs/viroimage) - ViroReact
- - Download [Scanning App](https://developer.apple.com/documentation/arkit/scanning_and_detecting_3d_objects)
- - Open in xcode
- - Run on iOS device
- - Scan object
- - Save object in work dir of ViroReact Project
- - Open Sample ViroMedia Project add in [ViroARObjectMarker](https://docs.viromedia.com/v2.11.0/docs/viroarobjectmarker)
- - Change source to your scanned .arobject file
- - Run app
- - Allow phone to focus on object, ensure you have a good amount of light
+A multi-branch collection of **Augmented Reality** prototypes and demos built with **ViroReact**, **Expo AR**, and **WebAR**. Each branch isolates a specific AR capability—from 3D object & image detection to plane anchoring, 3D typography, and location-based AR math.
 
-### Branch [imageDetection](https://docs.expo.io/versions/v28.0.0/sdk/AR#detection-images) - Expo
- - git clone repo
- - git checkout imageDetection
- - npm i
- - You will beed to download a test image into the folder to use
- - It will recognize the image opening on a computer screen
- - expo start
- - Scan QR code to open in Expo testbed app
- - Hold camera over image
+## Branch Directory
 
-### Branch [simulatedDistance](https://docs.expo.io/versions/v28.0.0/sdk/AR) - Expo
- - git clone repo
- - git checkout imageDetection
- - npm i
- - You will beed to download a test image into the folder to use
- - It will recognize the image opening on a computer screen
- - expo start
- - Scan QR code to open in Expo testbed app
- - Watch marker get closer and eventually go past you
+| Branch | Framework | Description |
+| :--- | :--- | :--- |
+| [`objectDetection`](https://github.com/ba5eem/Augmented-Reality-Projects/tree/objectDetection) | ViroReact / ARKit | 3D physical object scanning & recognition using `.arobject` markers |
+| [`imageDetection`](https://github.com/ba5eem/Augmented-Reality-Projects/tree/imageDetection) | Expo AR | 2D image target detection directly from camera feed |
+| [`simulatedDistance`](https://github.com/ba5eem/Augmented-Reality-Projects/tree/simulatedDistance) | Expo AR | Simulated distance & marker approach tracking in 3D space |
+| [`planeAnchoring`](https://github.com/ba5eem/Augmented-Reality-Projects/tree/planeAnchoring) | ViroReact | Horizontal plane detection and object placement |
+| [`3dtext`](https://github.com/ba5eem/Augmented-Reality-Projects/tree/3dtext) | ViroReact | Extruded 3D text rendering (`extrusionDepth`) in AR |
+| [`animatedimage`](https://github.com/ba5eem/Augmented-Reality-Projects/tree/animatedimage) | ViroReact | Rendering multiple animated GIFs simultaneously in AR |
+| [`geometry`](https://github.com/ba5eem/Augmented-Reality-Projects/tree/geometry) | ViroReact | Custom 3D geometry experiments (`ViroGeometry`) |
+| [`webAr`](https://github.com/ba5eem/Augmented-Reality-Projects/tree/webAr) | WebAR | Browser-based AR prototype |
+| [`docs-walkthrough`](https://github.com/ba5eem/Augmented-Reality-Projects/tree/docs-walkthrough) | Docs / Examples | Step-by-step walkthroughs and reference notes |
+| [`tests`](https://github.com/ba5eem/Augmented-Reality-Projects/tree/tests) | Testing | Experimental testbed & sandbox checks |
 
-### Branch [custom geometry](https://docs.viromedia.com/v2.11.0/docs/virogeometry) - ViroReact
- - Working on this as you read this...unsolved
+## Setup Guides
 
-### Branch [3D Text](https://docs.viromedia.com/v2.11.0/docs/virotext2#section-3d-text) - ViroReact
- - Introduction extrusionDepth with ViroReact
- - Simple example of rendering 3D text
- - All you need for setup is your own API Key from ViroMedia
+### `objectDetection` (ViroReact + ARKit)
 
-### Branch [Animated Image](https://docs.viromedia.com/docs/viroanimatedimage) - ViroReact
- - Simple example of gif in AR
- - Two gifs at once - feel free to change uri
- - All you need for setup is your own API Key from ViroMedia
+1. Download Apple's [3D Object Scanning App](https://developer.apple.com/documentation/arkit/scanning_and_detecting_3d_objects), open it in Xcode, and run it on an iOS device.
+2. Scan your physical object and export the `.arobject` file into the ViroReact project directory.
+3. Add `ViroARObjectMarker` pointing to your scanned `.arobject` file.
+4. Run the app in good lighting and let the camera focus on the target object.
 
-### Branch [Plane Anchoring](https://docs.viromedia.com/docs/viroarplaneselector) - ViroReact
- - Plane detected
- - Object appears in space
- - Working on placing object on Place detected
- - All you need for setup is your own API Key from ViroMedia
+### `imageDetection` & `simulatedDistance` (Expo AR)
 
-### The Math - [Location Based AR](https://github.com/viromedia/viro/issues/131)
+```bash
+git clone https://github.com/ba5eem/Augmented-Reality-Projects.git
+cd Augmented-Reality-Projects
+git checkout imageDetection   # or: git checkout simulatedDistance
+npm install
+expo start
+```
+
+1. Add a test target image to the project folder.
+2. Scan the QR code in the Expo client app and point your camera at the target image (even displayed on a laptop screen).
+3. In `simulatedDistance`, watch the marker move closer and eventually pass your position.
+
+### `3dtext`, `animatedimage`, `planeAnchoring` (ViroReact)
+
+1. Check out the desired branch (`git checkout 3dtext`, `animatedimage`, or `planeAnchoring`).
+2. Add your ViroMedia API key to the project configuration.
+3. Install dependencies (`npm install`) and launch with the ViroReact testbed.
+
+## Location-Based AR Math (GPS → AR World Space)
+
+Converts geographic latitude/longitude coordinates to Web Mercator meters and computes relative `(x, z)` AR coordinates from the user's device position:
 
 ```js
-const _latLongToMerc=(lat_deg, lon_deg) => {
-   let lon_rad = (lon_deg / 180.0 * Math.PI)
-   let lat_rad = (lat_deg / 180.0 * Math.PI)
-   let sm_a = 6378137.0 // Earth Radius
-   let xmeters  = sm_a * lon_rad;
-   let ymeters = sm_a * Math.log((Math.sin(lat_rad) + 1) / Math.cos(lat_rad))
-   return ({x:xmeters, y:ymeters});
-}
+const _latLongToMerc = (lat_deg, lon_deg) => {
+  const lon_rad = (lon_deg / 180.0) * Math.PI;
+  const lat_rad = (lat_deg / 180.0) * Math.PI;
+  const sm_a = 6378137.0; // Earth radius in meters
+  const xmeters = sm_a * lon_rad;
+  const ymeters = sm_a * Math.log((Math.sin(lat_rad) + 1) / Math.cos(lat_rad));
+  return { x: xmeters, y: ymeters };
+};
 
 const transformPointToAR = (lat, long, deviceLatitude, deviceLongitude) => {
-  let objPoint = _latLongToMerc(lat, long);
-  let devicePoint = _latLongToMerc(deviceLatitude, deviceLongitude);
-  let objFinalPosZ = objPoint.y - devicePoint.y;
-  let objFinalPosX = objPoint.x - devicePoint.x;
-  return ({x:objFinalPosX, z:-objFinalPosZ});
-}```
+  const objPoint = _latLongToMerc(lat, long);
+  const devicePoint = _latLongToMerc(deviceLatitude, deviceLongitude);
+  const objFinalPosZ = objPoint.y - devicePoint.y;
+  const objFinalPosX = objPoint.x - devicePoint.x;
+  return { x: objFinalPosX, z: -objFinalPosZ };
+};
+```
